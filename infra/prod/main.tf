@@ -161,7 +161,7 @@ resource "aws_lambda_function" "auth" {
   runtime          = "nodejs22.x"
   timeout          = 10
   dynamic "vpc_config" {
-    for_each = var.auth_lambda_vpc_enabled ? [1] : []
+    for_each = var.auth_lambda_vpc_enabled && !var.destroy_mode ? [1] : []
     content {
       subnet_ids         = local.database_subnet_ids
       security_group_ids = [aws_security_group.auth_lambda[0].id]
